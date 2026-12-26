@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | TechCam</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>Technology for the way you work and create</h1>
+                <p>Cameras, laptops and everyday gear, chosen to be simple to shop.</p>
+                <a class="btn" href="shop.html">Shop Now</a>
+            </div>
+            <img src="../images/banner.jpg" alt="MacBook Air laptop">
+        </section>
+        <section>
+            <h2>Shop by category</h2>
+            <div class="categories">
+                <a class="panel" href="shop.html?category=Camera"><img src="../images/products/camera.jpg" alt="">Cameras</a>
+                <a class="panel" href="shop.html?category=Laptop"><img src="../images/products/laptop.jpg" alt="">Laptops</a>
+                <a class="panel" href="shop.html?category=Accessories"><img src="../images/products/keyboard.jpg" alt="">Accessories</a>
+                <a class="panel" href="shop.html?category=Headphones"><img src="../images/products/headphones.jpg" alt="">Headphones</a>
+            </div>
+        </section>
+        <section>
+            <h2>Featured products</h2>
+            <div class="grid" id="featured"></div>
+        </section>
+        <section class="promo">
+            <div><h2>Better sound for study and play</h2><p>Stereo headphones are on sale now.</p></div>
+            <a class="btn btn-outline" href="shop.html?category=Headphones">Shop Now</a>
+        </section>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <!-- Pop-up message -->
+    <div id="notification" role="status"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/home.js"></script>
+</body>
+</html>

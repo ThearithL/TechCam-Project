@@ -1,0 +1,50 @@
+/* product.css: style for the Product details page (product.html) only */
+
+/* Product area: 2 columns (picture | information) */
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 16px;
+}
+
+/* Hide it when the product is not found */
+.details[hidden] {
+    display: none;
+}
+
+/* Left: picture */
+#image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+}
+
+/* Right: information */
+.details > div {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: start;
+}
+
+#quantity {
+    width: 90px;
+    margin-left: 10px;
+}
+
+/* Phones: 1 column */
+@media (max-width: 700px) {
+    .details {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    #add-button {
+        width: 100%;
+    }
+}

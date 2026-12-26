@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | TechCam</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="container">
+        <p><a href="shop.html">Back to Shop</a></p>
+        <p id="not-found" hidden>Product not found. Please choose one from the Shop page.</p>
+
+        <div class="details" id="details">
+            <!-- Left side: picture -->
+            <img id="image" alt="">
+
+            <!-- Right side: information -->
+            <div>
+                <p class="muted" id="category"></p>
+                <h1 id="name"></h1>
+                <div id="price"></div>
+                <p id="description"></p>
+                <label>Quantity <input type="number" id="quantity" value="1" min="1" max="99"></label>
+                <button class="btn" id="add-button">Add to Cart</button>
+                <button class="heart" id="heart" aria-label="Add to wishlist">♡</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <!-- Pop-up message -->
+    <div id="notification" role="status"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/product.js"></script>
+</body>
+</html>

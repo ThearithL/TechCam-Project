@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | TechCam</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="container">
+        <h1>Shopping cart</h1>
+        <div class="panel empty" id="empty" hidden>
+            <p>Your cart is empty.</p>
+            <a class="btn" href="shop.html">Continue Shopping</a>
+        </div>
+
+        <div class="cart-layout" id="cart">
+            <div id="items"></div>
+
+            <aside class="panel summary">
+                <h2>Order summary</h2>
+                <p><span>Items</span><span id="item-count">0</span></p>
+                <p class="price">Total: $<span id="total">0</span></p>
+                <button class="btn" id="checkout">Checkout</button>
+                <a class="btn btn-outline" href="shop.html">Continue Shopping</a>
+            </aside>
+        </div>
+
+        <!-- One cart row. cart.js makes a copy of it for each product -->
+        <template id="row">
+            <div class="cart-item panel">
+                <img class="row-image" alt="">
+                <div><h3 class="row-name"></h3><p>$<span class="row-price"></span> each</p></div>
+                <div class="quantity">
+                    <button class="minus" aria-label="Decrease quantity">−</button>
+                    <span class="row-quantity"></span>
+                    <button class="plus" aria-label="Increase quantity">+</button>
+                </div>
+                <p>Subtotal: <strong>$<span class="row-subtotal"></span></strong></p>
+                <button class="btn btn-outline remove">Remove</button>
+            </div>
+        </template>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <!-- Pop-up message -->
+    <div id="notification" role="status"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>

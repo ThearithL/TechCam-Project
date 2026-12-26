@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | TechCam</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/wishlist.css">
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="container">
+        <h1>Your wishlist</h1>
+        <div class="panel empty" id="wishlist-empty" hidden>
+            <p>No saved products yet. Tap a heart to save one.</p>
+            <a class="btn" href="shop.html">Browse products</a>
+        </div>
+        <div class="grid" id="wishlist"></div>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <!-- Pop-up message -->
+    <div id="notification" role="status"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/wishlist.js"></script>
+</body>
+</html>

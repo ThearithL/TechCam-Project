@@ -1,0 +1,75 @@
+/* shop.css: style for the Shop page (shop.html) only */
+
+/* Search and category bar */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 16px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+#count {
+    margin-bottom: 12px;
+}
+
+/* Product layout: as many columns as fit */
+#product-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+    gap: 20px;
+}
+
+/* Product design */
+#product-list .card {
+    display: flex;
+    flex-direction: column;
+}
+
+#product-list .card-image img {
+    aspect-ratio: 4 / 3;
+    padding: 20px;
+}
+
+#product-list .card-body {
+    flex: 1;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
+    align-items: center;
+    gap: 6px 14px;
+    border-top: 1px solid #E2E8F0;
+}
+
+#product-list .card-body > p,
+#product-list .card-body > h3 {
+    grid-column: 1 / -1;
+}
+
+#product-list .card-body > .muted {
+    font-size: 0.85rem;
+}
+
+#product-list h3 {
+    align-self: start;
+}
+
+#product-list .price {
+    margin-bottom: 6px;
+}
+
+#product-list .card-body > a {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .filters select {
+        width: 100%;
+    }
+}
