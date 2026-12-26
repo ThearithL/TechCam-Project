@@ -14,5 +14,5 @@ form.addEventListener("submit", event => {
     }
 
     form.reset();
-    formStatus.textContent = "Thank you! Your message was checked.";
+    formStatus.textContent = "Form checked.";
 });
