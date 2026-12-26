@@ -26,9 +26,9 @@ function priceHtml(product) {
 // header.js: the menu at the top of every page
 document.querySelector(".header").innerHTML = `
     <nav class="container nav">
-        <a href="home.html"><img class="logo" src="../images/logo.png" alt="TechCam"></a>
+        <a href="index.html"><img class="logo" src="../images/logo.png" alt="TechCam"></a>
         <ul class="nav-links">
-            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="shop.html">Shop</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -42,7 +42,7 @@ document.querySelector(".header").innerHTML = `
     </nav>`;
 
 // Highlight the menu link of the page you are on
-const page = location.pathname.split("/").pop() || "home.html";
+const page = location.pathname.split("/").pop() || "index.html";
 for (const link of document.querySelectorAll(".nav-links a, .cart-link")) {
     if (link.getAttribute("href") === page) {
         link.classList.add("active");
