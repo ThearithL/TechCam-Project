@@ -56,15 +56,17 @@ document.querySelector(".footer").innerHTML = `
             <p class="footer-logo">TechCam</p>
             <p>Simple technology shopping for students and creators.</p>
         </div>
+
         <div>
             <h3>Explore</h3>
             <ul>
-                <li><a href="home.html">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </div>
+
         <div>
             <h3>Your shopping</h3>
             <ul>
@@ -72,6 +74,7 @@ document.querySelector(".footer").innerHTML = `
                 <li><a href="cart.html">Cart</a></li>
             </ul>
         </div>
+
         <div>
             <h3>Contact</h3>
             <p>your-email@example.com</p>
@@ -80,6 +83,8 @@ document.querySelector(".footer").innerHTML = `
         </div>
     </div>
     <p class="container copyright">&copy; 2026 TechCam. Academic demonstration project.</p>`;
+
+    
 
 // notification.js: the pop-up message
 // Use it like this: showNotification("Saved")
@@ -157,9 +162,7 @@ function toggleWishlist(id) {
 function createCard(product) {
     const url = `product.html?id=${product.id}`;
     let badge = "";
-    if (product.oldPrice) {
-        badge = '<span class="badge">Sale</span>';
-    }
+  
 
     return `
         <article class="card">
