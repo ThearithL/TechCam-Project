@@ -2,6 +2,7 @@
 <html lang="en">
 
 <!-- ===== ទំព័រ (Page): ទំនាក់ទំនង | Contact ===== -->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>
-        /* ===== Basic: style មូលដ្ឋានរបស់ទំព័រ ===== */
+        /* ===== Basic: style របស់ Page ===== */
         /* លុប margin/padding លំនាំដើម */
         * {
             margin: 0;
@@ -215,6 +216,15 @@
             padding: 48px 0 24px;
             background: #0F172A;
             color: #CBD5E1;
+        }
+
+        /* ពេលចុចលើប្រអប់ (focus) ស៊ុមប្ដូរជាពណ៌ខៀវ */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 1px #2563EB;
         }
 
         .footer a {
