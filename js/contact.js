@@ -1,18 +1,17 @@
-// Demonstration form: nothing is sent without a backend
-const form = document.querySelector("#contact-form");
-const formStatus = document.querySelector("#form-status");
+// Contact page: nothing is sent (demonstration only)
 
-form.addEventListener("submit", event => {
+function sendForm(event) {
     event.preventDefault();
+    const form = $("#contact-form");
 
-    // "required" allows spaces only, so check the trimmed values too
-    const values = [...new FormData(form).values()];
-    if (values.some(value => !value.trim())) {
-        formStatus.textContent = "";
-        alert("Please fill in every field.");
-        return;
+    for (const value of new FormData(form).values()) {
+        if (!value.trim()) {
+            alert("Please fill in every field.");
+            return;
+        }
     }
-
     form.reset();
-    formStatus.textContent = "Form checked.";
-});
+    $("#form-status").textContent = "Form checked.";
+}
+
+$("#contact-form").addEventListener("submit", sendForm);

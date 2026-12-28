@@ -1,40 +1,58 @@
-// Shopping cart page: the layout is in cart.html, this file fills it in
-const items = $("#items");
+// Cart page
 
-// Change one product's quantity. A quantity of 0 removes it.
+// A quantity of 0 removes the product
 function setQuantity(id, quantity) {
-    let cart = getCart();
-    for (const item of cart) {
-        if (item.id === id) item.quantity = quantity;
+    const newCart = [];
+
+    for (const item of getCart()) {
+        if (item.id === id) {
+            item.quantity = quantity;
+        }
+        if (item.quantity > 0) {
+            newCart.push(item);
+        }
     }
-    save("cart", cart.filter(item => item.quantity > 0));
+    save("cart", newCart);
     showCart();
+}
+
+function makeRow(item) {
+    const product = findProduct(item.id);
+    const row = $("#row").content.cloneNode(true);
+
+    row.querySelector(".row-image").src = product.image;
+    row.querySelector(".row-image").alt = product.name;
+    row.querySelector(".row-name").textContent = product.name;
+    row.querySelector(".row-price").textContent = product.price;
+    row.querySelector(".row-quantity").textContent = item.quantity;
+    row.querySelector(".row-subtotal").textContent = product.price * item.quantity;
+
+    function decrease() {
+        setQuantity(item.id, Math.max(1, item.quantity - 1));
+    }
+    function increase() {
+        setQuantity(item.id, item.quantity + 1);
+    }
+    function remove() {
+        setQuantity(item.id, 0);
+    }
+
+    row.querySelector(".minus").addEventListener("click", decrease);
+    row.querySelector(".plus").addEventListener("click", increase);
+    row.querySelector(".remove").addEventListener("click", remove);
+    return row;
 }
 
 function showCart() {
     const cart = getCart();
     let total = 0;
     let count = 0;
-    items.innerHTML = "";
+    $("#items").replaceChildren();
 
-    for (const { id, quantity } of cart) {
-        const product = findProduct(id);
-        const row = $("#row").content.cloneNode(true);
-
-        row.querySelector(".row-image").src = product.image;
-        row.querySelector(".row-image").alt = product.name;
-        row.querySelector(".row-name").textContent = product.name;
-        row.querySelector(".row-price").textContent = product.price;
-        row.querySelector(".row-quantity").textContent = quantity;
-        row.querySelector(".row-subtotal").textContent = product.price * quantity;
-
-        row.querySelector(".minus").onclick = () => setQuantity(id, Math.max(1, quantity - 1));
-        row.querySelector(".plus").onclick = () => setQuantity(id, quantity + 1);
-        row.querySelector(".remove").onclick = () => setQuantity(id, 0);
-
-        items.append(row);
-        total += product.price * quantity;
-        count += quantity;
+    for (const item of cart) {
+        $("#items").append(makeRow(item));
+        total += findProduct(item.id).price * item.quantity;
+        count += item.quantity;
     }
 
     $("#item-count").textContent = count;
@@ -43,12 +61,12 @@ function showCart() {
     $("#cart").hidden = cart.length === 0;
 }
 
-// Demonstration only: nothing is paid
-$("#checkout").onclick = () => {
-    save("cart", []);   // clear the cart (also updates the menu number)
-    showCart();         // redraw the page as empty
-    showNotification("Done! Thank you for shopping with TechCam. Have a great day!");
-};
+function checkout() {
+    save("cart", []);
+    showCart();
+    showNotification("Thank you for shopping with TechCam!");
+}
 
-showCart();
+$("#checkout").addEventListener("click", checkout);
 window.addEventListener("pageshow", showCart);
+showCart();

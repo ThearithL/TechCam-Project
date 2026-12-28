@@ -20,14 +20,13 @@ HTML, CSS and JavaScript. No server or build step.
 ## How to run
 
 1. Extract the ZIP file.
-2. Open `html/home.html` in a web browser.
+2. Open `html/index.html` in a web browser.
 
 ## Folder structure
 
 ```
 TechCam/
-├── html/          home, shop, product, cart, wishlist, about, contact
-├── css/           common.css (shared) and one file per page
+├── html/          index, shop, product, cart, wishlist, about, contact
 ├── js/            products.js (data), common.js (shared) and page scripts
 ├── images/        logo, banner and product pictures
 ├── storage.json   sample data only; the website does not read it

@@ -1,3 +1,2 @@
-// home.js: show the first 4 products
+// Home page: show the first 8 products
 showCards(products.slice(0, 8), "#featured");
-updateCounts(); // fill in the hearts

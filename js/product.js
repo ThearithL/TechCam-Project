@@ -1,41 +1,43 @@
-// fills product.html with one product
+// Product page: show one product, for example product.html?id=4
 
-// Read the number from the address, for example product.html?id=4
-const id = Number(new URLSearchParams(location.search).get("id"));
-const product = findProduct(id);
-
-if (product) {
-    showProduct();
-} else {
-    $("#not-found").hidden = false;
-    $("#details").hidden = true;
-}
-
-function showProduct() {
-    const image = $("#image");
-    image.src = product.image;
-    image.alt = product.name;
-
-    $("#category").textContent = product.category;
-    $("#name").textContent = product.name;
-    $("#description").textContent = product.description;
-
-    $("#price").innerHTML = priceHtml(product);
-
-    $("#heart").dataset.wish = product.id;
-    updateCounts();
-
-    $("#add-button").addEventListener("click", addChosenQuantity);
+function getProduct() {
+    const id = Number(new URLSearchParams(location.search).get("id"));
+    return findProduct(id);
 }
 
 function addChosenQuantity() {
     const input = $("#quantity");
-    let quantity = Math.floor(Number(input.value));
-
-    // allow only 1 to 99
-    if (quantity < 1) quantity = 1;
-    if (quantity > 99) quantity = 99;
-
+    const quantity = Math.min(99, Math.max(1, Math.floor(Number(input.value))));
     input.value = quantity;
-    addToCart(product.id, quantity);
+    addToCart(getProduct().id, quantity);
 }
+
+function showProduct() {
+    const product = getProduct();
+
+    if (!product) {
+        $("#not-found").hidden = false;
+        $("#details").hidden = true;
+        return;
+    }
+
+    $("#image").src = product.image;
+    $("#image").alt = product.name;
+    $("#category").textContent = product.category;
+    $("#name").textContent = product.name;
+    $("#description").textContent = product.description;
+    $("#price").textContent = "$" + product.price;
+    $("#price").className = "price";
+
+    if (product.oldPrice) {
+        const oldPrice = document.createElement("del");
+        oldPrice.textContent = " $" + product.oldPrice;
+        $("#price").append(oldPrice);
+    }
+
+    $("#heart").dataset.wish = product.id;
+    $("#add-button").addEventListener("click", addChosenQuantity);
+    updateCounts();
+}
+
+showProduct();
