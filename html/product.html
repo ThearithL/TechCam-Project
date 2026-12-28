@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Details | TechCam</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>
         /* ===== Basic ===== */
@@ -140,7 +141,25 @@
         }
 
         .logo {
-            width: 130px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo img {
+            width: 36px;
+            height: 36px;
+        }
+
+        .nav a.logo,
+        .nav a.logo:hover {
+            color: #0F172A;
+        }
+
+        .logo b {
+            color: #2563EB;
         }
 
         .nav-links {
@@ -298,7 +317,7 @@
 <body>
     <header class="header">
         <nav class="container nav">
-            <a href="index.html"><img class="logo" src="../images/logo.png" alt="TechCam"></a>
+            <a class="logo" href="index.html"><img src="../images/favicon.svg" alt=""><span>Tech<b>Cam</b></span></a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="shop.html">Shop</a></li>
