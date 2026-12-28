@@ -1,4 +1,6 @@
+// ===== ផ្ទុកទិន្នន័យទំនិញទាំងអស់ | Product data for the whole site =====
 // products.js: the list of all products.
+// បញ្ជីទំនិញទាំងអស់៖ id, ឈ្មោះ, ប្រភេទ, តម្លៃ, រូប, ការពិពណ៌នា
 const products = [
     {
         id: 1,

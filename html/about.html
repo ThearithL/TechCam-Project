@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- ===== ទំព័រ (Page): អំពីយើង | About ===== -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +9,15 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>
-        /* ===== Basic ===== */
+        /* ===== Basic: style មូលដ្ឋានរបស់ទំព័រ ===== */
+        /* លុប margin/padding លំនាំដើម */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        /* font ពណ៌អក្សរ និង background */
         body {
             display: flex;
             flex-direction: column;
@@ -25,39 +28,47 @@
             background: #F8FAFC;
         }
 
+        /* លាក់ធាតុដែលមាន hidden */
         [hidden] {
             display: none !important;
         }
 
+        /* រូបមិនឱ្យលើសប្រអប់ */
         img {
             display: block;
             max-width: 100%;
         }
 
+        /* ពណ៌ link */
         a {
             color: #2563EB;
             text-decoration: none;
         }
 
+        /* ដកចំណុចមុខបញ្ជី */
         ul {
             list-style: none;
         }
 
+        /* ទំហំចំណងជើងធំ */
         h1 {
             font-size: 2.4rem;
             line-height: 1.2;
             margin-bottom: 16px;
         }
 
+        /* ទំហំចំណងជើងរង */
         h2 {
             font-size: 1.5rem;
             margin-bottom: 20px;
         }
 
+        /* ចន្លោះរវាងផ្នែក */
         section {
             margin-bottom: 56px;
         }
 
+        /* style ប្រអប់បញ្ចូល និងប៊ូតុង */
         input,
         select,
         textarea,
@@ -74,27 +85,32 @@
             background: white;
         }
 
+        /* ដាក់ខ្លឹមសារនៅកណ្ដាល */
         .container {
             width: 92%;
             max-width: 1200px;
             margin: 0 auto;
         }
 
+        /* ទីតាំងខ្លឹមសារសំខាន់ */
         main {
             flex: 1;
             padding: 32px 0;
         }
 
+        /* អក្សរពណ៌ប្រផេះ */
         .muted,
         del {
             color: #64748B;
         }
 
+        /* អក្សរតម្លៃ */
         .price {
             font-size: 1.25rem;
             font-weight: 700;
         }
 
+        /* ប្រអប់ស ជ្រុងមូល */
         .panel,
         .card {
             background: white;
@@ -106,6 +122,7 @@
             padding: 20px;
         }
 
+        /* ប៊ូតុងខៀវ */
         .btn {
             display: inline-block;
             padding: 10px 22px;
@@ -118,12 +135,14 @@
             cursor: pointer;
         }
 
+        /* ប៊ូតុងស ស៊ុមខៀវ */
         .btn-outline {
             background: white;
             color: #2563EB;
         }
 
-        /* ===== Header ===== */
+        /* ===== Header: ក្បាលទំព័រ logo និង menu ===== */
+        /* header ជាប់ខាងលើពេល scroll */
         .header {
             position: sticky;
             top: 0;
@@ -132,6 +151,7 @@
             border-bottom: 1px solid #E2E8F0;
         }
 
+        /* តម្រៀប menu ជាជួរ */
         .nav {
             display: flex;
             flex-wrap: wrap;
@@ -140,6 +160,7 @@
             padding: 14px 0;
         }
 
+        /* icon និងឈ្មោះហាង */
         .logo {
             display: inline-flex;
             align-items: center;
@@ -162,6 +183,7 @@
             color: #2563EB;
         }
 
+        /* link menu នៅកណ្ដាល */
         .nav-links {
             display: flex;
             gap: 32px;
@@ -178,6 +200,7 @@
             color: #2563EB;
         }
 
+        /* ប៊ូតុង Menu (លាក់លើកុំព្យូទ័រ) */
         .menu-button {
             display: none;
             padding: 8px 14px;
@@ -186,7 +209,8 @@
             background: white;
         }
 
-        /* ===== Footer ===== */
+        /* ===== Footer: ផ្នែកខាងក្រោម ===== */
+        /* ផ្ទៃខាងក្រោមពណ៌ងងឹត */
         .footer {
             padding: 48px 0 24px;
             background: #0F172A;
@@ -202,6 +226,7 @@
             margin-bottom: 12px;
         }
 
+        /* ចែក footer ជាជួរឈរ */
         .footer-columns {
             display: flex;
             flex-wrap: wrap;
@@ -219,7 +244,8 @@
             border-top: 1px solid #334155;
         }
 
-        /* ===== Pop-up message ===== */
+        /* ===== Pop-up message: សារជូនដំណឹង ===== */
+        /* ប្រអប់សារលោតឡើង */
         #notification {
             position: fixed;
             top: 90px;
@@ -239,7 +265,8 @@
             opacity: 1;
         }
 
-        /* ===== Phone ===== */
+        /* ===== Phone: រៀប layout សម្រាប់ទូរស័ព្ទ ===== */
+        /* ប្រើតែពេលអេក្រង់ទូរស័ព្ទ (ក្រោម 700px) */
         @media (max-width: 700px) {
             h1 {
                 font-size: 2rem;
@@ -270,7 +297,7 @@
             }
         }
 
-        /* ===== This page ===== */
+        /* ===== This page: style សម្រាប់តែទំព័រនេះ ===== */
         .about {
             display: flex;
             flex-wrap: wrap;
@@ -290,27 +317,35 @@
 </head>
 
 <body>
+    <!-- ក្បាលទំព័រ: logo, menu, wishlist, cart | Navigation -->
     <header class="header">
         <nav class="container nav">
+            <!-- logo ចុចត្រឡប់ទៅ Home -->
             <a class="logo" href="index.html"><img src="../images/favicon.svg" alt=""><span>Tech<b>Cam</b></span></a>
+            <!-- menu ទៅទំព័រផ្សេងៗ -->
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="shop.html">Shop</a></li>
                 <li><a href="about.html" class="active">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+            <!-- ទៅ Wishlist និងបង្ហាញចំនួន -->
             <a class="wish-link" href="wishlist.html">♡ <span id="wish-count">0</span></a>
+            <!-- ទៅកន្ត្រក និងបង្ហាញចំនួនទំនិញ -->
             <a href="cart.html" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2">
                     <path d="M3 4h3l2 11h10l2-8H7" />
                     <circle cx="9" cy="20" r="1" />
                     <circle cx="17" cy="20" r="1" />
                 </svg> <span id="cart-count">0</span></a>
+            <!-- ប៊ូតុងបើក menu លើទូរស័ព្ទ -->
             <button class="menu-button">Menu</button>
         </nav>
     </header>
 
+    <!-- ខ្លឹមសារសំខាន់ | Main content -->
     <main class="container">
+        <!-- ផ្នែកមួយនៃខ្លឹមសារ | Content section -->
         <section class="about">
             <div>
                 <h1>Welcome to TechCam</h1>
@@ -325,6 +360,7 @@
         </section>
     </main>
 
+    <!-- ព័ត៌មានហាង និង link | Footer -->
     <footer class="footer">
         <div class="container footer-columns">
             <div>
@@ -358,8 +394,10 @@
     </footer>
 
     <!-- Pop-up message -->
+    <!-- កន្លែងបង្ហាញសារ ឧ. Added to cart -->
     <div id="notification" role="status"></div>
 
+    <!-- ភ្ជាប់ JavaScript (លំដាប់សំខាន់) | Load JavaScript, order matters -->
     <script src="../js/products.js"></script>
     <script src="../js/common.js"></script>
 
